@@ -1,0 +1,335 @@
+$(window).load(function(){
+	$('.loading').fadeOut('fast');
+	$('.container').fadeIn('fast');
+});
+$('document').ready(function(){
+		var vw;
+		$(window).resize(function(){
+			 vw = $(window).width()/2;
+			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+			$('#b11').animate({top:240, left: vw-350},500);
+			$('#b22').animate({top:240, left: vw-250},500);
+			$('#b33').animate({top:240, left: vw-150},500);
+			$('#b44').animate({top:240, left: vw-50},500);
+			$('#b55').animate({top:240, left: vw+50},500);
+			$('#b66').animate({top:240, left: vw+150},500);
+			$('#b77').animate({top:240, left: vw+250},500);
+		});
+
+	$('#turn_on').click(function(){
+		// Ask for secret number
+		var secretNumber = prompt("Enter the secret number to turn on the lights:");
+		
+		// Check if the secret number is correct (you can change this number)
+		if (secretNumber === "02092021") {
+			$('#bulb_yellow').addClass('bulb-glow-yellow');
+			$('#bulb_red').addClass('bulb-glow-red');
+			$('#bulb_blue').addClass('bulb-glow-blue');
+			$('#bulb_green').addClass('bulb-glow-green');
+			$('#bulb_pink').addClass('bulb-glow-pink');
+			$('#bulb_orange').addClass('bulb-glow-orange');
+			$('body').addClass('peach');
+			$(this).fadeOut('slow').delay(5000).promise().done(function(){
+				$('#play').fadeIn('slow');
+			});
+		} else if (secretNumber === null) {
+			// User cancelled the prompt
+			return;
+		} else {
+			// Wrong secret number
+			alert("Wrong secret number! Try again.");
+		}
+	});
+	$('#play').click(function(){
+		var audio = $('.song')[0];
+        audio.play();
+        $('#bulb_yellow').addClass('bulb-glow-yellow-after');
+		$('#bulb_red').addClass('bulb-glow-red-after');
+		$('#bulb_blue').addClass('bulb-glow-blue-after');
+		$('#bulb_green').addClass('bulb-glow-green-after');
+		$('#bulb_pink').addClass('bulb-glow-pink-after');
+		$('#bulb_orange').addClass('bulb-glow-orange-after');
+		$('body').css('backgroud-color','#FFF');
+		$('body').addClass('peach-after');
+		$(this).fadeOut('slow').delay(6000).promise().done(function(){
+			$('#bannar_coming').fadeIn('slow');
+		});
+	});
+
+	$('#bannar_coming').click(function(){
+		$('.bannar').addClass('bannar-come');
+		$(this).fadeOut('slow').delay(6000).promise().done(function(){
+			$('#balloons_flying').fadeIn('slow');
+		});
+	});
+
+	function loopOne() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b1').animate({left:randleft,bottom:randtop},10000,function(){
+			loopOne();
+		});
+	}
+	function loopTwo() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b2').animate({left:randleft,bottom:randtop},10000,function(){
+			loopTwo();
+		});
+	}
+	function loopThree() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b3').animate({left:randleft,bottom:randtop},10000,function(){
+			loopThree();
+		});
+	}
+	function loopFour() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b4').animate({left:randleft,bottom:randtop},10000,function(){
+			loopFour();
+		});
+	}
+	function loopFive() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b5').animate({left:randleft,bottom:randtop},10000,function(){
+			loopFive();
+		});
+	}
+
+	function loopSix() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b6').animate({left:randleft,bottom:randtop},10000,function(){
+			loopSix();
+		});
+	}
+	function loopSeven() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b7').animate({left:randleft,bottom:randtop},10000,function(){
+			loopSeven();
+		});
+	}
+
+	$('#balloons_flying').click(function(){
+		$('.balloon-border').animate({top:-500},8000);
+		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
+		$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
+		// $('#b3').addClass('balloons-rotate-behaviour-two');
+		// $('#b4').addClass('balloons-rotate-behaviour-one');
+		// $('#b5').addClass('balloons-rotate-behaviour-one');
+		// $('#b6').addClass('balloons-rotate-behaviour-two');
+		// $('#b7').addClass('balloons-rotate-behaviour-one');
+		loopOne();
+		loopTwo();
+		loopThree();
+		loopFour();
+		loopFive();
+		loopSix();
+		loopSeven();
+		
+		$(this).fadeOut('slow').delay(5000).promise().done(function(){
+			$('#cake_fadein').fadeIn('slow');
+		});
+	});	
+
+	$('#cake_fadein').click(function(){
+		$('.cake').fadeIn('slow');
+		$(this).fadeOut('slow').delay(3000).promise().done(function(){
+			$('#light_candle').fadeIn('slow');
+		});
+	});
+
+	$('#light_candle').click(function(){
+		$('.fuego').fadeIn('slow');
+		$(this).fadeOut('slow').promise().done(function(){
+			$('#blow_candle').fadeIn('slow');
+		});
+	});
+
+	$('#blow_candle').click(function(){
+		// Stop current song
+		var currentAudio = $('.song')[0];
+		if (currentAudio) {
+			currentAudio.pause();
+			currentAudio.currentTime = 0;
+		}
+		
+		// Play new song (you can change 'hbd.mp3' to your desired song)
+		var newAudio = new Audio('hbd.mp3');
+		newAudio.loop = true;
+		newAudio.play().catch(function(error) {
+			console.log('Audio play failed:', error);
+		});
+		
+		// Blow out the candles (hide fire)
+		$('.fuego').fadeOut('slow');
+		
+		// Continue to next step
+		$(this).fadeOut('slow').promise().done(function(){
+			$('#wish_message').fadeIn('slow');
+		});
+	});
+
+		
+	$('#wish_message').click(function(){
+		 vw = $(window).width()/2;
+
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+		$('#b1').attr('id','b11');
+		$('#b2').attr('id','b22')
+		$('#b3').attr('id','b33')
+		$('#b4').attr('id','b44')
+		$('#b5').attr('id','b55')
+		$('#b6').attr('id','b66')
+		$('#b7').attr('id','b77')
+		$('#b11').animate({top:240, left: vw-350},500);
+		$('#b22').animate({top:240, left: vw-250},500);
+		$('#b33').animate({top:240, left: vw-150},500);
+		$('#b44').animate({top:240, left: vw-50},500);
+		$('#b55').animate({top:240, left: vw+50},500);
+		$('#b66').animate({top:240, left: vw+150},500);
+		$('#b77').animate({top:240, left: vw+250},500);
+		$('.balloons').css('opacity','0.9');
+		$('.balloons h2').fadeIn(3000);
+		
+		$(this).fadeOut('slow').delay(3000).promise().done(function(){
+			$('#go_to_gallery').fadeIn('slow');
+		});
+	});
+	
+	$('#story').click(function(){
+		$(this).fadeOut('slow');
+		$('.cake').fadeOut('fast').promise().done(function(){
+			$('.message').fadeIn('slow');
+		});
+		
+		var i;
+
+		function msgLoop (i) {
+			$("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
+			i=i+1;
+			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
+			if(i==50){
+				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
+					$('.cake').fadeIn('fast');
+				});
+				
+			}
+			else{
+				msgLoop(i);
+			}			
+
+		});
+			// body...
+		}
+		
+		msgLoop(0);
+		
+	});
+});
+
+
+
+
+// Photo Gallery Functionality
+$('#go_to_gallery').click(function(){
+	// Hide all balloons
+	$('.balloons').fadeOut('slow');
+	$('.balloon-border').fadeOut('slow');
+	$('#b1, #b2, #b3, #b4, #b5, #b6, #b7').fadeOut('slow');
+	$('#b11, #b22, #b33, #b44, #b55, #b66, #b77').fadeOut('slow');
+	
+	// Hide other sections
+	$('.cake').fadeOut('slow');
+	$('.message').fadeOut('slow');
+	$('.bannar').fadeOut('slow');
+	
+	// Hide all bulbs
+	$('#bulb_yellow, #bulb_red, #bulb_blue, #bulb_green, #bulb_pink, #bulb_orange').fadeOut('slow');
+	
+	// Change background
+	$('body').css('background-color', '#2c3e50');
+	
+	// Show photo gallery
+	$('#photo-gallery').fadeIn('slow');
+	
+	// Reveal photos one by one with delay
+	revealPhotosSequentially();
+	
+	$(this).fadeOut('slow');
+});
+
+// Reveal photos one by one
+function revealPhotosSequentially() {
+	var photoIndex = 1;
+	
+	function showNextPhoto() {
+		if (photoIndex <= 10) {
+			$('[data-photo="' + photoIndex + '"]').fadeIn('slow');
+			photoIndex++;
+			setTimeout(showNextPhoto, 800); // 800ms delay between each photo
+		} else {
+			// All photos revealed, show message button
+			setTimeout(function(){
+				$('#gallery_message').fadeIn('slow');
+			}, 1000);
+		}
+	}
+	
+	// Start revealing photos after a short delay
+	setTimeout(showNextPhoto, 500);
+}
+
+// Gallery Message Button
+$('#gallery_message').click(function(){
+	$('#message-modal').fadeIn('slow');
+	typeMessage();
+});
+
+// Close Modal
+$('#close-modal').click(function(){
+	$('#message-modal').fadeOut('slow');
+	$('#typed-message').empty();
+});
+
+// Photo Lightbox Functionality
+$(document).on('click', '.photo-item img', function(){
+	var imageSrc = $(this).attr('src');
+	var imageAlt = $(this).attr('alt');
+	
+	$('#lightbox-image').attr('src', imageSrc);
+	$('#lightbox-image').attr('alt', imageAlt);
+	$('#lightbox-modal').fadeIn('fast');
+});
+
+// Close lightbox
+$('#close-lightbox, #lightbox-modal').click(function(e){
+	if (e.target === this) {
+		$('#lightbox-modal').fadeOut('fast');
+	}
+});
+
+// Type message word by word
+function typeMessage() {
+	var message = "Today is a very special day... Your birthday! 🎉 Another year of amazing memories, laughter, and joy. You bring so much happiness to everyone around you. May this new year of your life be filled with love, success, and wonderful adventures. You deserve all the best things in life! Happy Birthday! 🎂🎈";
+	var words = message.split(' ');
+	var index = 0;
+	
+	$('#typed-message').empty();
+	
+	function typeNextWord() {
+		if (index < words.length) {
+			$('#typed-message').append(words[index] + ' ');
+			index++;
+			setTimeout(typeNextWord, 300); // 300ms delay between words
+		}
+	}
+	
+	typeNextWord();
+}
+
+//alert('hello');
