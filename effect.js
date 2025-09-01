@@ -11,9 +11,9 @@ $('document').ready(function(){
 			// Check screen size for mobile responsiveness  
 			var spacing;
 			if ($(window).width() < 480) {
-				spacing = 15; // Very tight spacing for small phones (105px total)
+				spacing = 8; // Super tight spacing for small phones (56px total)
 			} else if ($(window).width() < 768) {
-				spacing = 20; // Medium spacing for tablets (140px total)
+				spacing = 12; // Medium spacing for tablets (84px total)
 			} else {
 				spacing = 80; // Normal spacing for desktop (560px total)
 			}
@@ -25,7 +25,7 @@ $('document').ready(function(){
 			$('#b55').animate({top:240, left: vw+spacing},500);
 			$('#b66').animate({top:240, left: vw+(spacing*2)},500);
 			$('#b77').animate({top:240, left: vw+(spacing*3)},500);
-		});
+		}).resize(); // Trigger resize on page load
 
 	$('#turn_on').click(function(){
 		// Ask for secret number
