@@ -11,11 +11,11 @@ $('document').ready(function(){
 			// Check screen size for mobile responsiveness  
 			var spacing;
 			if ($(window).width() < 480) {
-				spacing = 40; // Very tight spacing for small phones
+				spacing = 30; // Very tight spacing for small phones (210px total)
 			} else if ($(window).width() < 768) {
-				spacing = 50; // Medium spacing for tablets
+				spacing = 40; // Medium spacing for tablets (280px total)
 			} else {
-				spacing = 80; // Normal spacing for desktop
+				spacing = 80; // Normal spacing for desktop (560px total)
 			}
 			
 			$('#b11').animate({top:240, left: vw-(spacing*3)},500);
@@ -274,25 +274,72 @@ $('#go_to_gallery').click(function(){
 	$(this).fadeOut('slow');
 });
 
-// Reveal photos one by one
+// Photo Slider Variables
+var currentPhotoIndex = 1;
+var totalPhotos = 10;
+var photos = [
+	'b1.png', 'b2.png', 'b3.png', 'b4.png', 'b5.png',
+	'b6.png', 'b7.png', 'cake128.png', 'bd1.jpg', 'bday.png'
+];
+
+// Initialize Photo Slider
+function initPhotoSlider() {
+	// Show first photo
+	$('#current-photo').attr('src', photos[0]);
+	$('#current-photo-num').text(1);
+	$('#total-photos').text(totalPhotos);
+	
+	// Show navigation arrows
+	$('#prev-photo, #next-photo').fadeIn('slow');
+	
+	// Auto-advance photos every 3 seconds
+	setInterval(function() {
+		nextPhoto();
+	}, 3000);
+	
+	// Show message button after 5 seconds
+	setTimeout(function(){
+		$('#gallery_message').fadeIn('slow');
+	}, 5000);
+}
+
+// Navigate to next photo
+function nextPhoto() {
+	currentPhotoIndex = currentPhotoIndex >= totalPhotos ? 1 : currentPhotoIndex + 1;
+	updatePhoto();
+}
+
+// Navigate to previous photo
+function prevPhoto() {
+	currentPhotoIndex = currentPhotoIndex <= 1 ? totalPhotos : currentPhotoIndex - 1;
+	updatePhoto();
+}
+
+// Update photo display
+function updatePhoto() {
+	$('#current-photo').fadeOut(200, function() {
+		$(this).attr('src', photos[currentPhotoIndex - 1]).fadeIn(200);
+	});
+	$('#current-photo-num').text(currentPhotoIndex);
+	
+	// Update dots
+	$('.photo-dot').css('background', 'rgba(255,107,107,0.3)').removeClass('active');
+	$('.photo-dot[data-photo="' + currentPhotoIndex + '"]').css('background', '#ff6b6b').addClass('active');
+}
+
+// Photo Navigation Event Handlers
+$('#next-photo').click(nextPhoto);
+$('#prev-photo').click(prevPhoto);
+
+// Dot Navigation
+$('.photo-dot').click(function() {
+	currentPhotoIndex = parseInt($(this).data('photo'));
+	updatePhoto();
+});
+
+// Reveal photos one by one - REPLACED WITH SLIDER
 function revealPhotosSequentially() {
-	var photoIndex = 1;
-	
-	function showNextPhoto() {
-		if (photoIndex <= 10) {
-			$('[data-photo="' + photoIndex + '"]').fadeIn('slow');
-			photoIndex++;
-			setTimeout(showNextPhoto, 800); // 800ms delay between each photo
-		} else {
-			// All photos revealed, show message button
-			setTimeout(function(){
-				$('#gallery_message').fadeIn('slow');
-			}, 1000);
-		}
-	}
-	
-	// Start revealing photos after a short delay
-	setTimeout(showNextPhoto, 500);
+	initPhotoSlider();
 }
 
 // Gallery Message Button

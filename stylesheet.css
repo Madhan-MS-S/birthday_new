@@ -1105,11 +1105,31 @@ audio {
 		width: 30px;
 		height: 55px;
 		background-size: 30px 55px;
-		bottom: -110px;
+		bottom: -100px;
 	}
 	.balloons h2 {
-		font-size: 18px !important;
-		text-shadow: 1px 1px 1px #FFF !important;
+		font-size: 20px !important;
+		text-shadow: 2px 2px 2px #FFF;
+	}
+}
+
+/* Photo Slider Styles */
+.photo-slider-container button:hover {
+	background: rgba(255,255,255,1) !important;
+	transform: translateY(-50%) scale(1.1);
+}
+
+.photo-dot:hover {
+	background: #ff6b6b !important;
+	transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+	.photo-slider-container {
+		margin: 0 20px;
+	}
+	.photo-display {
+		height: 300px !important;
 	}
 }
 
