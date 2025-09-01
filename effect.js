@@ -8,16 +8,23 @@ $('document').ready(function(){
 			 vw = $(window).width()/2;
 			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
 			
-			// Check screen size for mobile responsiveness
-			var spacing = $(window).width() < 768 ? 60 : $(window).width() < 480 ? 45 : 80;
+			// Check screen size for mobile responsiveness  
+			var spacing;
+			if ($(window).width() < 480) {
+				spacing = 40; // Very tight spacing for small phones
+			} else if ($(window).width() < 768) {
+				spacing = 50; // Medium spacing for tablets
+			} else {
+				spacing = 80; // Normal spacing for desktop
+			}
 			
-			$('#b11').animate({top:240, left: vw-(spacing*3.5)},500);
-			$('#b22').animate({top:240, left: vw-(spacing*2.5)},500);
-			$('#b33').animate({top:240, left: vw-(spacing*1.5)},500);
-			$('#b44').animate({top:240, left: vw-(spacing*0.5)},500);
-			$('#b55').animate({top:240, left: vw+(spacing*0.5)},500);
-			$('#b66').animate({top:240, left: vw+(spacing*1.5)},500);
-			$('#b77').animate({top:240, left: vw+(spacing*2.5)},500);
+			$('#b11').animate({top:240, left: vw-(spacing*3)},500);
+			$('#b22').animate({top:240, left: vw-(spacing*2)},500);
+			$('#b33').animate({top:240, left: vw-spacing},500);
+			$('#b44').animate({top:240, left: vw},500);
+			$('#b55').animate({top:240, left: vw+spacing},500);
+			$('#b66').animate({top:240, left: vw+(spacing*2)},500);
+			$('#b77').animate({top:240, left: vw+(spacing*3)},500);
 		});
 
 	$('#turn_on').click(function(){
@@ -163,7 +170,7 @@ $('document').ready(function(){
 		}
 		
 		// Play new song (you can change 'hbd.mp3' to your desired song)
-		var newAudio = new Audio('hbd.mp3');
+		var newAudio = new Audio('hbday.mp3');
 		newAudio.loop = true;
 		newAudio.play().catch(function(error) {
 			console.log('Audio play failed:', error);
