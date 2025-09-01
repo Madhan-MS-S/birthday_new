@@ -1077,13 +1077,38 @@ audio {
 
 .balloons {
 	position: fixed;
-	bottom: -270px;
+	bottom: -200px;
 	opacity: 0.6;
 	z-index: 99;
-	width: 100px;
-	height: 183px;
+	width: 60px;
+	height: 110px;
 	background-repeat: no-repeat no-repeat;
-	background-size: 100px 183px;
+	background-size: 60px 110px;
+}
+
+/* Mobile responsive balloons */
+@media (max-width: 768px) {
+	.balloons {
+		width: 45px;
+		height: 82px;
+		background-size: 45px 82px;
+		bottom: -150px;
+	}
+	.balloons h2 {
+		font-size: 30px !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.balloons {
+		width: 35px;
+		height: 64px;
+		background-size: 35px 64px;
+		bottom: -120px;
+	}
+	.balloons h2 {
+		font-size: 24px !important;
+	}
 }
 .balloons h2 {
 	text-transform: uppercase;
