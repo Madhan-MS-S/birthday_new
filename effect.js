@@ -11,9 +11,9 @@ $('document').ready(function(){
 			// Check screen size for mobile responsiveness  
 			var spacing;
 			if ($(window).width() < 480) {
-				spacing = 30; // Very tight spacing for small phones (210px total)
+				spacing = 15; // Very tight spacing for small phones (105px total)
 			} else if ($(window).width() < 768) {
-				spacing = 40; // Medium spacing for tablets (280px total)
+				spacing = 20; // Medium spacing for tablets (140px total)
 			} else {
 				spacing = 80; // Normal spacing for desktop (560px total)
 			}
