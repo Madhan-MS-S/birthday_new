@@ -68,6 +68,9 @@ $('document').ready(function(){
 	});
 
 	$('#bannar_coming').click(function(){
+		// Show both banners
+		$('img.bannar[src="bday.png"]').show();
+		$('img.bannar[src="new_banner.jpg"]').show();
 		$('.bannar').addClass('bannar-come');
 		$(this).fadeOut('slow').delay(6000).promise().done(function(){
 			$('#balloons_flying').fadeIn('slow');
@@ -187,29 +190,24 @@ $('document').ready(function(){
 
 		
 	$('#wish_message').click(function(){
-		 vw = $(window).width()/2;
-
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-		$('#b1').attr('id','b11');
-		$('#b2').attr('id','b22')
-		$('#b3').attr('id','b33')
-		$('#b4').attr('id','b44')
-		$('#b5').attr('id','b55')
-		$('#b6').attr('id','b66')
-		$('#b7').attr('id','b77')
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
-		$('.balloons').css('opacity','0.9');
-		$('.balloons h2').fadeIn(3000);
+		// Instead of complex balloon animation, show a simple name display
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').hide();
 		
-		$(this).fadeOut('slow').delay(3000).promise().done(function(){
-			$('#go_to_gallery').fadeIn('slow');
-		});
+		// Create a simple text display that works on all devices
+		var nameDisplay = $('<div id="name-display" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; text-align: center;"><h1 style="color: #ff6b6b; font-family: \'Signika\', sans-serif; font-size: 4em; margin: 0; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); animation: bounce 2s infinite;">SWETHA ❤️</h1><p style="color: #4ecdc4; font-size: 1.5em; margin-top: 10px; font-family: \'Signika\', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Happy Birthday!</p></div>');
+		
+		$('body').append(nameDisplay);
+		nameDisplay.hide().fadeIn(1000);
+		
+		// Auto-hide after 4 seconds and show gallery button
+		setTimeout(function(){
+			nameDisplay.fadeOut(1000, function(){
+				nameDisplay.remove();
+				$('#go_to_gallery').fadeIn('slow');
+			});
+		}, 4000);
+		
+		$(this).fadeOut('slow');
 	});
 	
 	$('#story').click(function(){
@@ -276,11 +274,31 @@ $('#go_to_gallery').click(function(){
 
 // Photo Slider Variables
 var currentPhotoIndex = 1;
-var totalPhotos = 10;
+
 var photos = [
-	'b1.png', 'b2.png', 'b3.png', 'b4.png', 'b5.png',
-	'b6.png', 'b7.png', 'cake128.png', 'bd1.jpg', 'bday.png'
+	'images/Capture 2021-10-05 18.42.14.JPEG',
+	'images/IMG20210902061149.JPEG',
+	'images/IMG20211004102450.JPEG',
+	'images/IMG20211015103157.JPEG',
+	'images/IMG20211114100836.JPEG',
+	'images/IMG20221003114852.JPEG',
+	'images/IMG20221231100902.JPEG',
+	'images/IMG20230408102627.JPEG',
+	'images/IMG20230708115930.JPEG',
+	'images/IMG20230722101138.JPEG',
+	'images/IMG20230902101311.JPEG',
+	'images/IMG20231113101721.JPEG',
+	'images/IMG20231225101452.JPEG',
+	'images/IMG20240511103812.JPEG',
+	'images/IMG_0960.jpg',
+	'images/IMG_0986.jpg',
+	'images/IMG_1018.jpg',
+	'images/PicsArt_01-04-04.14.00.PNG',
+	'images/Picsart_23-01-01_20-45-49-859.JPEG',
+	'images/Snapchat-1495891479.JPEG',
+	'images/Snapchat-789082842.JPEG'
 ];
+var totalPhotos = photos.length;
 
 // Initialize Photo Slider
 function initPhotoSlider() {
@@ -355,10 +373,9 @@ $('#close-modal').click(function(){
 });
 
 // Photo Lightbox Functionality
-$(document).on('click', '.photo-item img', function(){
+$('#current-photo').on('click', function(){
 	var imageSrc = $(this).attr('src');
 	var imageAlt = $(this).attr('alt');
-	
 	$('#lightbox-image').attr('src', imageSrc);
 	$('#lightbox-image').attr('alt', imageAlt);
 	$('#lightbox-modal').fadeIn('fast');
@@ -373,7 +390,7 @@ $('#close-lightbox, #lightbox-modal').click(function(e){
 
 // Type message word by word
 function typeMessage() {
-	var message = "Today is a very special day... Your birthday! 🎉 Another year of amazing memories, laughter, and joy. You bring so much happiness to everyone around you. May this new year of your life be filled with love, success, and wonderful adventures. You deserve all the best things in life! Happy Birthday! 🎂🎈";
+	var message = "On this day, the stars aligned so bright, To bless the world with your radiant light. Your voice is the song my soul longs to hear, Your touch is the magic that draws me near. In your eyes, I see my forever home, With you, my heart will never roam. Every heartbeat whispers your sweet name, In love’s wild fire, you are the flame. May your dreams soar high like never before . I’ll love you today, tomorrow, and more. 💖 Happy Birthday di Pondatti";
 	var words = message.split(' ');
 	var index = 0;
 	

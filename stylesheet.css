@@ -1086,17 +1086,35 @@ audio {
 	background-size: 60px 110px;
 }
 
-/* Mobile responsive balloons */
-@media (max-width: 768px) {
-	.balloons {
-		width: 40px;
-		height: 75px;
-		background-size: 40px 75px;
-		bottom: -140px;
+/* Name Display Animation */
+@keyframes bounce {
+	0%, 20%, 60%, 100% {
+		transform: translateY(0);
 	}
-	.balloons h2 {
-		font-size: 24px !important;
-		text-shadow: 2px 2px 2px #FFF !important;
+	40% {
+		transform: translateY(-10px);
+	}
+	80% {
+		transform: translateY(-5px);
+	}
+}
+
+/* Mobile responsive name display */
+@media (max-width: 768px) {
+	#name-display h1 {
+		font-size: 3em !important;
+	}
+	#name-display p {
+		font-size: 1.3em !important;
+	}
+}
+
+@media (max-width: 480px) {
+	#name-display h1 {
+		font-size: 2.5em !important;
+	}
+	#name-display p {
+		font-size: 1.1em !important;
 	}
 }
 
